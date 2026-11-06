@@ -9,10 +9,10 @@ import lombok.experimental.Accessors;
 @Data
 @Accessors(chain = true)
 public class BindAuthCode {
-	/**
-	 * 附加数据
-	 */
-	private Map<String,String> attachDataMap;
+    /**
+     * 附加数据
+     */
+    private Map<String, String> attachDataMap;
 
 	/**
 	 * 授权绑定
