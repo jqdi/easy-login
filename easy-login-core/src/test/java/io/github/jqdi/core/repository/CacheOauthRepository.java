@@ -9,7 +9,7 @@ import io.github.jqdi.easylogin.core.repository.OauthRepository;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-public class CacheOauthRepository implements OauthRepository {
+public class CacheOauthRepository implements OauthRepository<String> {
 	int autoIncr = 1;
 	Map<CacheKey, CacheValue> cache = new HashMap<>();
 	{

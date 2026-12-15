@@ -5,7 +5,7 @@ package io.github.jqdi.easylogin.core.repository;
  * 
  * @author JQ棣
  */
-public interface PasswordRepository {
+public interface PasswordRepository<T> {
 	/**
 	 * 检查密码
 	 * 
@@ -15,6 +15,6 @@ public interface PasswordRepository {
 	 *            密码
 	 * @return
 	 */
-	boolean checkPassword(String userId, String password);
+	boolean checkPassword(T userId, String password);
 }
 

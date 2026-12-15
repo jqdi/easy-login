@@ -12,7 +12,7 @@ import lombok.Data;
 import lombok.experimental.Accessors;
 
 @Component
-public class MysqlOauthRepository implements OauthRepository {
+public class MysqlOauthRepository implements OauthRepository<Integer> {
 	/**
 	 * 模拟表结构存储
 	 * 
@@ -40,13 +40,13 @@ public class MysqlOauthRepository implements OauthRepository {
 	{
 		int id = autoIncr++;
 		cache.put(new CacheKey().setIdentityType(IdentityType.EMAIL).setIdentifier("6666666@qq.com"),
-				new CacheValue().setUserId(String.valueOf(id)).setCertificate(null));
+				new CacheValue().setUserId(id).setCertificate(null));
 		cache.put(new CacheKey().setIdentityType(IdentityType.MOBILE).setIdentifier("18666666666"),
-				new CacheValue().setUserId(String.valueOf(id)).setCertificate(null));
+				new CacheValue().setUserId(id).setCertificate(null));
 	}
 	
 	@Override
-	public String getUserId(String identityType, String identifier) {
+	public Integer getUserId(String identityType, String identifier) {
 		CacheKey cacheKey = new CacheKey().setIdentityType(identityType).setIdentifier(identifier);
 		CacheValue cacheValue = cache.get(cacheKey);
 		if (cacheValue == null) {
@@ -56,7 +56,7 @@ public class MysqlOauthRepository implements OauthRepository {
 	}
 
 	@Override
-	public void bindOauth(String userId, String identityType, String identifier, String certificate) {
+	public void bindOauth(Integer userId, String identityType, String identifier, String certificate) {
 		CacheKey cacheKey = new CacheKey().setIdentityType(identityType).setIdentifier(identifier);
 		CacheValue cacheValue = cache.get(cacheKey);
 		if (cacheValue == null) {
@@ -66,11 +66,11 @@ public class MysqlOauthRepository implements OauthRepository {
 	}
 
 	@Override
-	public String registerUser(String identityType, String identifier, Map<String, String> attachDataMap) {
+	public Integer registerUser(String identityType, String identifier, Map<String, String> attachDataMap) {
 		CacheKey cacheKey = new CacheKey().setIdentityType(identityType).setIdentifier(identifier);
 		CacheValue cacheValue = cache.get(cacheKey);
 		if (cacheValue == null) {
-			cacheValue = new CacheValue().setUserId(String.valueOf(autoIncr++)).setCertificate(null);
+			cacheValue = new CacheValue().setUserId(autoIncr++).setCertificate(null);
 			cache.put(cacheKey, cacheValue);
 		}
 		return cacheValue.getUserId();
@@ -86,7 +86,7 @@ public class MysqlOauthRepository implements OauthRepository {
 	@Data
 	@Accessors(chain = true)
 	public static class CacheValue {
-		String userId;
+        Integer userId;
 		String certificate;
 	}
 
