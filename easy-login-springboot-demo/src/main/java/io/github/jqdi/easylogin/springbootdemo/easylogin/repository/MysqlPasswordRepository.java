@@ -5,10 +5,10 @@ import org.springframework.stereotype.Component;
 import io.github.jqdi.easylogin.core.repository.PasswordRepository;
 
 @Component
-public class MysqlPasswordRepository implements PasswordRepository<Integer> {
+public class MysqlPasswordRepository implements PasswordRepository {
 
 	@Override
-	public boolean checkPassword(Integer userId, String password) {
+	public boolean checkPassword(String userId, String password) {
 		return true;
 	}
 }

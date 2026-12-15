@@ -8,7 +8,7 @@ import java.util.Map;
  *
  * @author JQ棣
  */
-public interface OauthRepository<T> {
+public interface OauthRepository {
 	/**
 	 * 获取用户ID
 	 *
@@ -18,7 +18,7 @@ public interface OauthRepository<T> {
 	 *            手机号、邮箱、用户名或第三方应用的唯一标识
 	 * @return 用户ID
 	 */
-	T getUserId(String identityType, String identifier);
+	String getUserId(String identityType, String identifier);
 
 	/**
 	 * 保存授权信息
@@ -32,7 +32,7 @@ public interface OauthRepository<T> {
 	 * @param certificate
 	 *            凭证(站内的保存密码，站外的不保存或保存token)
 	 */
-	void bindOauth(T userId, String identityType, String identifier, String certificate);
+	void bindOauth(String userId, String identityType, String identifier, String certificate);
 
 	/**
 	 * 注册用户
@@ -45,7 +45,7 @@ public interface OauthRepository<T> {
 	 *            附加数据
 	 * @return 用户ID
 	 */
-	T registerUser(String identityType, String identifier, Map<String, String> attachDataMap);
+	String registerUser(String identityType, String identifier, Map<String, String> attachDataMap);
 
 	/**
 	 * 注册用户
@@ -56,7 +56,7 @@ public interface OauthRepository<T> {
 	 *            手机号、邮箱、用户名或第三方应用的唯一标识
 	 * @return 用户ID
 	 */
-	default T registerUser(String identityType, String identifier) {
+	default String registerUser(String identityType, String identifier) {
 		return registerUser(identityType, identifier, Collections.emptyMap());
 	}
 }
