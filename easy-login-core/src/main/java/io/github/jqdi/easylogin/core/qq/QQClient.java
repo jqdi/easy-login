@@ -1,11 +1,5 @@
 package io.github.jqdi.easylogin.core.qq;
 
-import java.util.List;
-import java.util.Optional;
-
-import org.apache.commons.lang3.StringUtils;
-
-import com.google.common.collect.Lists;
 import io.github.jqdi.easylogin.core.LoginClient;
 import io.github.jqdi.easylogin.core.LoginParams;
 import io.github.jqdi.easylogin.core.constants.IdentityType;
@@ -17,6 +11,12 @@ import io.github.jqdi.easylogin.core.qq.model.UserInfo;
 import io.github.jqdi.easylogin.core.qq.request.IQQRequest;
 import io.github.jqdi.easylogin.core.repository.OauthRepository;
 import io.github.jqdi.easylogin.core.repository.OauthTempRepository;
+import org.apache.commons.lang3.StringUtils;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * QQ授权登录
@@ -62,9 +62,13 @@ public class QQClient implements LoginClient {
 		if (userId == null) {
 			// 存储BindAuthCode相关信息
 			BindAuthCode bindAuthCode = new BindAuthCode();
-			bindAuthCode.setNickname(Optional.ofNullable(userInfo).map(UserInfo::getNickname).orElse(null));
-			bindAuthCode.setHeadimgurl(Optional.ofNullable(userInfo).map(UserInfo::getHeadimgurl).orElse(null));
-			List<BindUserOauth> binds = Lists.newArrayList();
+            Map<String, String> attachDataMap = new HashMap<>();
+            if (userInfo != null) {
+                attachDataMap.put("nickname", userInfo.getNickname());
+                attachDataMap.put("headimgurl", userInfo.getHeadimgurl());
+            }
+            bindAuthCode.setAttachDataMap(attachDataMap);
+			List<BindUserOauth> binds = new ArrayList<>();
 			binds.add(new BindUserOauth().setIdentityType(IdentityType.QQ_OPENID).setIdentifier(openid));
 			bindAuthCode.setBinds(binds);
 

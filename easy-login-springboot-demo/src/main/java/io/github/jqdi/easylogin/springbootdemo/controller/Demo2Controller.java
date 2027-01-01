@@ -2,6 +2,7 @@ package io.github.jqdi.easylogin.springbootdemo.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -13,6 +14,7 @@ import io.github.jqdi.easylogin.spring.boot.starter.LoginType;
 
 @RestController
 @RequestMapping("/demo2")
+@ConditionalOnProperty(prefix = "easylogin.weixinMiniappMobile", name = "appid")
 public class Demo2Controller {
 	
 	@Autowired

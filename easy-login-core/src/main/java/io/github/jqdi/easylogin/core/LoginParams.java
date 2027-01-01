@@ -136,11 +136,6 @@ public class LoginParams {
             return this;
         }
 
-        public Builder weixinApp(String wxcode) {
-            this.authcode = wxcode;
-            return this;
-        }
-
         public Builder weixinMp(String wxcode) {
             this.authcode = wxcode;
             return this;
@@ -160,6 +155,46 @@ public class LoginParams {
         public Builder qq(String redirectUri, String code) {
             this.codeOrPasswordOrIv = redirectUri;
             this.authcode = code;
+            return this;
+        }
+
+        public Builder weiboAuthorization(String code) {
+            this.authcode = code;
+            return this;
+        }
+
+        public Builder weiboAccessToken(String accessToken) {
+            this.authcode = accessToken;
+            return this;
+        }
+
+        public Builder googleAuthorization(String code) {
+            this.authcode = code;
+            return this;
+        }
+
+        public Builder googleIdToken(String idToken) {
+            this.authcode = idToken;
+            return this;
+        }
+
+        public Builder appleAuthorization(String code) {
+            this.authcode = code;
+            return this;
+        }
+
+        public Builder appleIdToken(String idToken) {
+            this.authcode = idToken;
+            return this;
+        }
+
+        public Builder facebookAuthorization(String code) {
+            this.authcode = code;
+            return this;
+        }
+
+        public Builder facebookIdToken(String idToken) {
+            this.authcode = idToken;
             return this;
         }
 

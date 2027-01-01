@@ -1,6 +1,7 @@
 package io.github.jqdi.easylogin.core.model;
 
 import java.util.List;
+import java.util.Map;
 
 import lombok.Data;
 import lombok.experimental.Accessors;
@@ -8,14 +9,10 @@ import lombok.experimental.Accessors;
 @Data
 @Accessors(chain = true)
 public class BindAuthCode {
-	/**
-	 * 昵称
-	 */
-	private String nickname;
-	/**
-	 * 头像
-	 */
-	private String headimgurl;
+    /**
+     * 附加数据
+     */
+    private Map<String, String> attachDataMap;
 
 	/**
 	 * 授权绑定

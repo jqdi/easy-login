@@ -1,11 +1,5 @@
 package io.github.jqdi.easylogin.core.wx.mp;
 
-import java.util.List;
-import java.util.Optional;
-
-import org.apache.commons.lang3.StringUtils;
-
-import com.google.common.collect.Lists;
 import io.github.jqdi.easylogin.core.LoginClient;
 import io.github.jqdi.easylogin.core.LoginParams;
 import io.github.jqdi.easylogin.core.constants.IdentityType;
@@ -17,10 +11,16 @@ import io.github.jqdi.easylogin.core.repository.OauthTempRepository;
 import io.github.jqdi.easylogin.core.wx.mp.model.MpAccessToken;
 import io.github.jqdi.easylogin.core.wx.mp.model.MpUserInfo;
 import io.github.jqdi.easylogin.core.wx.mp.request.IMpRequest;
+import org.apache.commons.lang3.StringUtils;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
- * 公众号微信授权登录
- * 
+ * 微信公众号/APP/网站应用授权登录
+ *
  * @author JQ棣
  */
 public class WeixinMpClient implements LoginClient {
@@ -87,12 +87,16 @@ public class WeixinMpClient implements LoginClient {
 			}
 			// 存储BindAuthCode相关信息
 			BindAuthCode bindAuthCode = new BindAuthCode();
-			bindAuthCode.setNickname(Optional.ofNullable(userinfo).map(MpUserInfo::getNickname).orElse(null));
-			bindAuthCode.setHeadimgurl(Optional.ofNullable(userinfo).map(MpUserInfo::getHeadimgurl).orElse(null));
-			List<BindUserOauth> binds = Lists.newArrayList();
-			binds.add(new BindUserOauth().setIdentityType(IdentityType.WX_OPENID_MP).setIdentifier(openid));
-			binds.add(new BindUserOauth().setIdentityType(IdentityType.WX_UNIONID).setIdentifier(unionid));
-			bindAuthCode.setBinds(binds);
+            Map<String, String> attachDataMap = new HashMap<>();
+            if (userinfo != null) {
+                attachDataMap.put("nickname", userinfo.getNickname());
+                attachDataMap.put("headimgurl", userinfo.getHeadimgurl());
+            }
+            bindAuthCode.setAttachDataMap(attachDataMap);
+            List<BindUserOauth> binds = new ArrayList<>();
+            binds.add(new BindUserOauth().setIdentityType(IdentityType.WX_OPENID_MP).setIdentifier(openid));
+            binds.add(new BindUserOauth().setIdentityType(IdentityType.WX_UNIONID).setIdentifier(unionid));
+            bindAuthCode.setBinds(binds);
 			oauthTempRepository.saveBindAuthCode(wxcode, bindAuthCode);
 
 			// 微信没有绑定账号

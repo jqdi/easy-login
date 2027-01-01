@@ -3,6 +3,7 @@ package io.github.jqdi.easylogin.springbootdemo.controller;
 import io.github.jqdi.easylogin.core.LoginParams;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,11 +19,12 @@ import io.github.jqdi.easylogin.springbootdemo.resp.LoginResp;
 
 @RestController
 @RequestMapping("/demo3")
+@ConditionalOnProperty(prefix = "easylogin.weixinMp", name = "appid")
 public class Demo3Controller {
 
 	@Autowired
-	@Qualifier(LoginType.WEIXIN_APP)
-	private LoginClient weixinAppClient;
+	@Qualifier(LoginType.WEIXIN_MP)
+	private LoginClient weixinMpClient;
 
 	@Autowired
 	@Qualifier(LoginType.MOBILE_CODE_BIND)
@@ -37,7 +39,7 @@ public class Demo3Controller {
 
 		String userId = null;
 		try {
-			userId = weixinAppClient.login(LoginParams.builder().weixinApp(wxcode).build());
+			userId = weixinMpClient.login(LoginParams.builder().weixinMp(wxcode).build());
 		} catch (LoginException e) {
 			// "登录失败";
 			return new LoginResp();

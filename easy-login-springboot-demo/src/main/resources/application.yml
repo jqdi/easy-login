@@ -6,12 +6,67 @@ spring:
     name: springbootdemo
 
 easylogin:
+  # 密码/验证码类登录方式无需在yml中配置：usernamePassword、mobilePassword、emailPassword、usernamePasswordCode、
+  # mobilePasswordCode、emailPasswordCode、mobileCode、mobileCodeBind、emailCode、emailCodeBind
+  # （只要提供对应的 PasswordRepository / VerifycodeRepository / OauthTempRepository 实现即可自动装配）
+  localMobile: # 本地手机号一键登录（阿里云号码认证服务）
+    accessKeyId: YOUR_ALIYUN_ACCESS_KEY_ID #阿里云AccessKey ID
+    accessKeySecret: YOUR_ALIYUN_ACCESS_KEY_SECRET #阿里云AccessKey Secret
+    endpoint: dypnsapi.aliyuncs.com #阿里云号码认证服务接入点
   weixinMiniapp: # 微信小程序登录方式一
     appid: 1111 #微信小程序的appid
     secret: 1111 #微信小程序的Secret
   weixinMiniappMobile: # 微信小程序登录方式二
     appid: 1111 #微信小程序的appid
     secret: 1111 #微信小程序的Secret
-  weixinApp:
-    appid: 1111 #微信小程序的appid
-    secret: 1111 #微信小程序的Secret
+  weixinMp: # 微信 公众号/APP/网站应用扫码 登录
+    appid: 1111 #微信开放平台的appid
+    secret: 1111 #微信开放平台的Secret
+    redirectUri: https://login.jqdi.com/callback #微信开放平台网站应用的redirectUri（同时用于Demo4微信扫码登录，填写appid+redirectUri后自动装配二维码构建器）
+  alipayMiniapp: # 支付宝小程序授权登录方式一（通过encryptedData解密获取手机号）
+    appid: YOUR_ALIPAY_MINIAPP_APPID #支付宝小程序AppID
+    privateKey: YOUR_ALIPAY_APP_PRIVATE_KEY #应用私钥（RSA2，PKCS#8格式，用于请求支付宝开放平台）
+    publicKey: YOUR_ALIPAY_PUBLIC_KEY #支付宝公钥（用于验签支付宝响应）
+    aesKey: YOUR_ALIPAY_AES_KEY #接口内容加密密钥（AES，用于解密手机号密文）
+  alipayMiniappMobile: # 支付宝小程序授权登录方式二（通过authcode获取手机号+userId）
+    appid: YOUR_ALIPAY_MINIAPP_APPID #支付宝小程序AppID
+    privateKey: YOUR_ALIPAY_APP_PRIVATE_KEY #应用私钥（RSA2，PKCS#8格式，用于请求支付宝开放平台）
+    publicKey: YOUR_ALIPAY_PUBLIC_KEY #支付宝公钥（用于验签支付宝响应）
+  qq: # QQ授权登录
+    appid: YOUR_QQ_APPID #QQ互联应用AppID
+    appkey: YOUR_QQ_APPKEY #QQ互联应用AppKey
+  # 新浪微博授权登录：以下均为占位符，请替换为微博开放平台中创建的真实应用配置（App Key即Client ID，App Secret即Client Secret）
+  weiboAuthorization: # 微博授权登录（授权码模式，网站/服务端授权，直接调用微博OAuth2 REST接口）
+    appKey: YOUR_WEIBO_APP_KEY #微博应用App Key（Client ID）
+    appSecret: YOUR_WEIBO_APP_SECRET #微博应用App Secret（Client Secret）
+    redirectUri: http://localhost:8080/demo11/loginByWeibo #微博授权回调地址，需与微博开放平台应用高级信息中设置的回调URL完全一致
+  weiboAccessToken: # 微博授权登录（accessToken模式，客户端SDK/implicit直接返回access_token，服务端校验令牌归属）
+    appKey: YOUR_WEIBO_APP_KEY #微博应用App Key（Client ID），用于校验accessToken是否属于本应用
+  # Google授权登录：以下均为占位符，请替换为Google Cloud Console中创建的真实OAuth 2.0客户端配置
+  googleAuthorization: # Google授权登录（授权码模式，网站/服务端授权）
+    clientId: YOUR_GOOGLE_CLIENT_ID #Google OAuth 2.0客户端ID（Web应用）
+    clientSecret: YOUR_GOOGLE_CLIENT_SECRET #Google OAuth 2.0客户端密钥
+    redirectUri: http://localhost:8080/demo5/loginByGoogle #Google授权回调地址，需与Google Cloud Console中配置的重定向URI完全一致
+  googleIdToken: # Google授权登录（ID Token模式，网页One Tap/GSI、Android、iOS）
+    clientId: YOUR_GOOGLE_CLIENT_ID #Google OAuth 2.0客户端ID，必须与id_token的aud一致
+  # Apple授权登录（授权码模式）：clientId/teamId/keyId/redirectUri为占位符，正式联调请替换为Apple开发者后台的真实配置；
+  # privateKey为本地生成的测试用EC P-256私钥（可正常启动与签名，仅供本地测试；未在Apple注册，换取令牌会返回invalid_client，正式环境请替换为Apple后台下载的.p8私钥）
+  appleAuthorization: # Apple授权登录（授权码模式）
+    clientId: com.yourdomain.easylogin.service #Apple服务ID（Services IDs）
+    teamId: YOUR_TEAM_ID #Apple开发者Team ID（10位，Membership details中查看）
+    keyId: YOUR_KEY_ID #Apple私钥Key ID（10位，Keys中创建Sign in with Apple密钥后查看）
+    privateKey: | #Apple私钥（.p8文件全文，PKCS#8格式；当前为本地生成的测试私钥）
+      -----BEGIN PRIVATE KEY-----
+      MEECAQAwEwYHKoZIzj0CAQYIKoZIzj0DAQcEJzAlAgEBBCBU0aD5XTKpSyh7yff5
+      CfMQrOesisB2WdN6stnEKz/XaQ==
+      -----END PRIVATE KEY-----
+    redirectUri: https://your-domain.example.com/demo7/loginByApple #Apple授权回调地址，必须为HTTPS且与Service ID配置的Return URLs完全一致（不支持http/localhost/IP，本地联调可使用cloudflared/ngrok等HTTPS隧道）
+  appleIdToken: # Apple授权登录（ID Token模式）
+    clientId: com.yourdomain.easylogin.service #Apple服务ID/App ID，必须与id_token的aud一致（Sign in with Apple JS用Service ID，原生App用App ID）
+  # Facebook授权登录：以下均为占位符，请替换为Meta开发者后台中创建的真实应用配置
+  facebookAuthorization: # Facebook授权登录（授权码模式，Facebook Login for Web/服务端授权）
+    appId: YOUR_FACEBOOK_APP_ID #Facebook应用ID（App ID）
+    appSecret: YOUR_FACEBOOK_APP_SECRET #Facebook应用密钥（App Secret）
+    redirectUri: http://localhost:8080/demo9/loginByFacebook #Facebook授权回调地址，需与Facebook Login设置中的Valid OAuth Redirect URIs完全一致
+  facebookIdToken: # Facebook授权登录（Limited Login OIDC ID Token模式，适用于iOS/Android Limited Login）
+    appId: YOUR_FACEBOOK_APP_ID #Facebook应用ID（App ID），必须与id_token的aud一致

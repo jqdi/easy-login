@@ -14,8 +14,8 @@
 
 	<licenses>
 		<license>
-			<name>MIT License</name>
-			<url>https://opensource.org/licenses/MIT</url>
+			<name>Apache License</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0</url>
 			<distribution>repo</distribution>
 		</license>
 	</licenses>
@@ -38,7 +38,7 @@
 
 	<properties>
         <!--项目版本定义、升级统一改这里-->
-        <revision>1.0.3</revision>
+        <revision>1.1.0</revision>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <java.version>1.8</java.version>

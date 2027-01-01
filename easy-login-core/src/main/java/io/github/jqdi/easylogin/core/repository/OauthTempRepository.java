@@ -6,7 +6,7 @@ import io.github.jqdi.easylogin.core.model.BindAuthCode;
  * 授权数据临时存储
  * 
  * <pre>
- * 使用场景：微信APP、微信公众号登录过程中需要绑定手机号
+ * 使用场景：微信公众号/APP/网站应用登录过程中需要绑定手机号
  * </pre>
  * 
  * @author JQ棣

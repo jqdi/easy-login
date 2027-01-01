@@ -1,6 +1,8 @@
 package io.github.jqdi.easylogin.core.email;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import org.apache.commons.lang3.StringUtils;
@@ -19,7 +21,7 @@ import io.github.jqdi.easylogin.core.repository.OauthTempRepository;
  * 邮箱+验证码登录（并绑定第三方登录信息）
  * 
  * <pre>
- * 使用场景：微信APP、微信公众号登录过程中需要绑定邮箱，以邮箱作为系统用户必须的登录方式（如果是以手机号作为必须的登录方式，逻辑类似）
+ * 使用场景：微信公众号/APP/网站应用登录过程中需要绑定邮箱，以邮箱作为系统用户必须的登录方式（如果是以手机号作为必须的登录方式，逻辑类似）
  * </pre>
  * 
  * @author JQ棣
@@ -58,10 +60,9 @@ public class EmailCodeBindClient implements LoginClient {
 
 		if (userId == null) {// 账号不存在
 			// 创建新用户
-			String nickname = Optional.ofNullable(mobileBindAuthCode).map(BindAuthCode::getNickname).orElse(null);
-			String avator = Optional.ofNullable(mobileBindAuthCode).map(BindAuthCode::getHeadimgurl).orElse(null);
-
-			userId = oauthRepository.registerUser(IdentityType.EMAIL, email, nickname, avator);
+            Map<String, String> attachDataMap =
+                Optional.ofNullable(mobileBindAuthCode).map(BindAuthCode::getAttachDataMap).orElse(Collections.emptyMap());
+            userId = oauthRepository.registerUser(IdentityType.EMAIL, email, attachDataMap);
 		}
 
 		// 绑定authcode

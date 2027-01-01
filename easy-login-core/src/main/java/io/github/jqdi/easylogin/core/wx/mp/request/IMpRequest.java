@@ -4,7 +4,7 @@ import io.github.jqdi.easylogin.core.wx.mp.model.MpAccessToken;
 import io.github.jqdi.easylogin.core.wx.mp.model.MpUserInfo;
 
 /**
- * 微信公众号API对接
+ * 微信公众号/APP/网站应用 API对接
  * 
  * @author JQ棣
  */
